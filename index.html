@@ -57,7 +57,8 @@
       },
       "sameAs": [
         "https://www.instagram.com/effetti.mt/",
-        "https://www.facebook.com/p/Effetti-Malta-61568374137968/"
+        "https://www.facebook.com/p/Effetti-Malta-61568374137968/",
+        "https://www.linkedin.com/company/133864018/"
       ]
     }
   }
@@ -275,6 +276,7 @@
     .card.web-card:hover { border-color: rgba(201,169,110,0.6); }
     .card.ig-card:hover  { border-color: rgba(232,116,122,0.6); }
     .card.fb-card:hover  { border-color: rgba(123,179,216,0.6); }
+    .card.li-card:hover  { border-color: rgba(10,102,194,0.75); }
 
     .icon-box {
       width: 44px;
@@ -299,6 +301,11 @@
     .fb-card .icon-box {
       background: rgba(123,179,216,0.12);
       border: 1px solid rgba(123,179,216,0.28);
+    }
+
+    .li-card .icon-box {
+      background: rgba(10,102,194,0.16);
+      border: 1px solid rgba(10,102,194,0.4);
     }
 
     .icon-box svg { width: 22px; height: 22px; }
@@ -327,10 +334,12 @@
     .web-card:hover .card-arrow { color: var(--gold-soft); }
     .ig-card:hover  .card-arrow { color: var(--coral-soft); }
     .fb-card:hover  .card-arrow { color: var(--blue-light); }
+    .li-card:hover  .card-arrow { color: #4a9be8; }
 
     .web-group { animation: fadeUp 0.7s ease 0.15s both; }
     .ig-group  { animation: fadeUp 0.7s ease 0.28s both; }
     .fb-group  { animation: fadeUp 0.7s ease 0.41s both; }
+    .li-group  { animation: fadeUp 0.7s ease 0.54s both; }
 
     .footer {
       text-align: center;
@@ -348,231 +357,6 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    /* ===== Freshers claim card ===== */
-    .claim-group {
-      margin-bottom: 2rem;
-      animation: fadeUp 0.7s ease 0.08s both;
-    }
-
-    .claim-card {
-      position: relative;
-      display: block;
-      width: 100%;
-      padding: 1.5rem 1.4rem 1.25rem;
-      border: 1px solid rgba(242,160,164,0.35);
-      border-radius: 22px;
-      background: linear-gradient(150deg, #22336e 0%, #1A2B5E 45%, #101d45 100%);
-      color: var(--white);
-      font: inherit;
-      text-align: left;
-      cursor: pointer;
-      overflow: hidden;
-      isolation: isolate;
-      -webkit-tap-highlight-color: transparent;
-      box-shadow:
-        0 18px 50px -18px rgba(232,116,122,0.55),
-        0 0 0 6px rgba(232,116,122,0.06);
-      transition: transform 0.18s ease, box-shadow 0.3s ease;
-    }
-
-    .claim-card:hover {
-      transform: translateY(-3px);
-      box-shadow:
-        0 24px 60px -18px rgba(232,116,122,0.75),
-        0 0 0 6px rgba(232,116,122,0.1);
-    }
-
-    .claim-card:active { transform: scale(0.975); }
-
-    .claim-card:focus-visible {
-      outline: 2px solid var(--coral-soft);
-      outline-offset: 4px;
-    }
-
-    /* the soft pink/blue glow from the printed card, slowly drifting */
-    .claim-blob {
-      position: absolute;
-      z-index: -1;
-      border-radius: 50%;
-      filter: blur(28px);
-      pointer-events: none;
-    }
-    .claim-blob.pink {
-      width: 190px; height: 190px;
-      right: -40px; top: -50px;
-      background: radial-gradient(circle, rgba(242,160,164,0.85) 0%, rgba(232,116,122,0.45) 45%, transparent 70%);
-      animation: drift 9s ease-in-out infinite alternate;
-    }
-    .claim-blob.blue {
-      width: 170px; height: 170px;
-      right: 30px; bottom: -80px;
-      background: radial-gradient(circle, rgba(123,179,216,0.7) 0%, transparent 70%);
-      animation: drift 11s ease-in-out infinite alternate-reverse;
-    }
-
-    @keyframes drift {
-      from { transform: translate(0, 0) scale(1); }
-      to   { transform: translate(-30px, 22px) scale(1.15); }
-    }
-
-    .claim-hook {
-      display: block;
-      font-size: 13px;
-      color: var(--coral-soft);
-      margin-bottom: 0.35rem;
-    }
-
-    .claim-figure {
-      display: flex;
-      align-items: flex-end;
-      gap: 6px;
-      font-family: 'Cormorant Garamond', serif;
-      line-height: 0.82;
-    }
-
-    .claim-pct {
-      font-size: 76px;
-      font-weight: 300;
-      letter-spacing: -0.02em;
-    }
-
-    .claim-off {
-      font-size: 38px;
-      font-weight: 500;
-      color: var(--coral-soft);
-      padding-bottom: 4px;
-    }
-
-    .claim-line {
-      display: block;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 27px;
-      font-weight: 400;
-      line-height: 1.1;
-      margin-top: 4px;
-    }
-
-    .claim-cta {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 1.25rem;
-      padding: 0.85rem 1rem;
-      border-radius: 999px;
-      background: linear-gradient(100deg, #E8747A 0%, #F2A0A4 55%, #f6c0c3 100%);
-      color: var(--navy-deep);
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      transition: background 0.35s ease, color 0.35s ease;
-    }
-
-    /* gentle "tap me" ring */
-    .claim-cta::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      box-shadow: 0 0 0 0 rgba(242,160,164,0.6);
-      animation: ring 2.4s ease-out infinite;
-    }
-
-    @keyframes ring {
-      0%   { box-shadow: 0 0 0 0 rgba(242,160,164,0.55); }
-      70%  { box-shadow: 0 0 0 12px rgba(242,160,164,0); }
-      100% { box-shadow: 0 0 0 0 rgba(242,160,164,0); }
-    }
-
-    .claim-cta svg { width: 19px; height: 19px; flex-shrink: 0; }
-
-    .cta-check { display: none; }
-    .cta-check path {
-      stroke-dasharray: 24;
-      stroke-dashoffset: 24;
-    }
-
-    /* claimed state */
-    .claim-card.is-claimed .claim-cta {
-      background: var(--white);
-      color: var(--navy);
-    }
-    .claim-card.is-claimed .claim-cta::after { animation: none; }
-    .claim-card.is-claimed .cta-ig { display: none; }
-    .claim-card.is-claimed .cta-check { display: block; }
-    .claim-card.is-claimed .cta-check path {
-      animation: draw 0.45s 0.1s ease forwards;
-    }
-    .claim-card.is-claimed { animation: pop 0.5s cubic-bezier(.3,1.6,.5,1); }
-
-    @keyframes draw { to { stroke-dashoffset: 0; } }
-    @keyframes pop {
-      0%   { transform: scale(0.96); }
-      60%  { transform: scale(1.025); }
-      100% { transform: scale(1); }
-    }
-
-    .claim-note {
-      margin-top: 0.7rem;
-      text-align: center;
-      font-size: 12px;
-      color: var(--text-soft);
-      min-height: 1.2em;
-    }
-
-    .claim-note a {
-      color: var(--coral-soft);
-      text-underline-offset: 3px;
-    }
-
-    /* toast */
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
-      transform: translate(-50%, calc(100% + 4rem));
-      visibility: hidden;
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      width: max-content;
-      max-width: calc(100% - 2rem);
-      padding: 0.8rem 1.1rem;
-      border-radius: 14px;
-      background: rgba(255,255,255,0.96);
-      color: var(--navy-deep);
-      font-size: 14px;
-      font-weight: 500;
-      box-shadow: 0 14px 40px -10px rgba(0,0,0,0.5);
-      transition: transform 0.45s cubic-bezier(.3,1.4,.5,1), visibility 0.45s;
-    }
-    .toast.show { transform: translate(-50%, 0); visibility: visible; }
-    .toast-dot {
-      width: 22px; height: 22px;
-      border-radius: 50%;
-      background: var(--coral);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      font-size: 13px;
-    }
-
-    #confetti {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 40;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .claim-blob, .claim-cta::after, .claim-card.is-claimed { animation: none; }
-      .claim-card.is-claimed .cta-check path { animation: none; stroke-dashoffset: 0; }
-    }
   </style>
 </head>
 <body>
@@ -580,38 +364,11 @@
 
     <div class="header">
       <div class="logo-ring">
-        <img src="EFFETTI LOGO WITH BACKGROUND (1).png" alt="Effetti Malta">
+        <img src="effetti-logo.webp" alt="Effetti Malta" width="84" height="84">
       </div>
       <h1 class="brand-name">Effetti Malta</h1>
       <p class="brand-sub">Find us online</p>
       <div class="divider"></div>
-    </div>
-
-    <div class="claim-group">
-      <button class="claim-card" id="claimBtn" type="button" aria-describedby="claimNote">
-        <span class="claim-blob pink" aria-hidden="true"></span>
-        <span class="claim-blob blue" aria-hidden="true"></span>
-
-        <span class="claim-hook">got our freshers discount card?</span>
-        <span class="claim-figure">
-          <span class="claim-pct">20%</span>
-          <span class="claim-off">off</span>
-        </span>
-        <span class="claim-line">your next setup</span>
-
-        <span class="claim-cta">
-          <svg class="cta-ig" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect x="2.5" y="2.5" width="19" height="19" rx="5" stroke="currentColor" stroke-width="2"/>
-            <circle cx="12" cy="12" r="4.3" stroke="currentColor" stroke-width="2"/>
-            <circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/>
-          </svg>
-          <svg class="cta-check" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M5 12.5l4.5 4.5L19 7.5" stroke="#E8747A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span class="cta-text">Claim it on Instagram</span>
-        </span>
-      </button>
-      <p class="claim-note" id="claimNote">One tap copies your message, then just paste and send</p>
     </div>
 
     <div class="cards-group web-group">
@@ -697,151 +454,24 @@
       </a>
     </div>
 
+    <div class="cards-group li-group">
+      <p class="section-label">LinkedIn</p>
+
+      <a class="card li-card" href="https://www.linkedin.com/company/133864018/" target="_blank" rel="noopener">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#4a9be8" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </div>
+        <div class="card-body">
+          <p class="card-title">Visit our page</p>
+          <p class="card-desc">Browse our page and follow us</p>
+        </div>
+        <span class="card-arrow">›</span>
+      </a>
+    </div>
+
     <p class="footer">Reliable, effective, and engineered AV solutions.</p>
 
   </div>
-  <div class="toast" id="toast" role="status" aria-live="polite">
-    <span class="toast-dot" aria-hidden="true">✓</span>
-    <span id="toastText">Message copied</span>
-  </div>
-  <canvas id="confetti" aria-hidden="true"></canvas>
-
-  <script>
-  (function () {
-    var IG_URL = 'https://ig.me/m/effetti.mt';
-    var MESSAGE = "Hi Effetti! 🎉 I got your freshers card and I'd like to claim my 20% off my next setup. (FRESHERS20)";
-
-    var btn = document.getElementById('claimBtn');
-    var ctaText = btn.querySelector('.cta-text');
-    var note = document.getElementById('claimNote');
-    var toast = document.getElementById('toast');
-    var toastText = document.getElementById('toastText');
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var busy = false;
-
-    function copyText(text) {
-      if (navigator.clipboard && window.isSecureContext) {
-        return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
-      }
-      return Promise.resolve(legacyCopy(text));
-    }
-
-    function legacyCopy(text) {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      var ok = false;
-      try { ok = document.execCommand('copy'); } catch (e) {}
-      ta.remove();
-      return ok;
-    }
-
-    function showToast(msg) {
-      toastText.textContent = msg;
-      toast.classList.add('show');
-      setTimeout(function () { toast.classList.remove('show'); }, 3200);
-    }
-
-    /* confetti in the brand colours */
-    function confetti(originEl) {
-      if (reduceMotion) return;
-      var canvas = document.getElementById('confetti');
-      var ctx = canvas.getContext('2d');
-      var dpr = window.devicePixelRatio || 1;
-      canvas.width = innerWidth * dpr;
-      canvas.height = innerHeight * dpr;
-      ctx.scale(dpr, dpr);
-
-      var r = originEl.getBoundingClientRect();
-      var ox = r.left + r.width / 2;
-      var oy = r.top + r.height * 0.75;
-      var colors = ['#E8747A', '#F2A0A4', '#7BB3D8', '#A8D4F0', '#C9A96E', '#FFFFFF'];
-      var parts = [];
-      for (var i = 0; i < 140; i++) {
-        var angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.1;
-        var speed = 7 + Math.random() * 9;
-        parts.push({
-          x: ox + (Math.random() - 0.5) * r.width * 0.5,
-          y: oy,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          size: 5 + Math.random() * 6,
-          rot: Math.random() * Math.PI,
-          vr: (Math.random() - 0.5) * 0.35,
-          color: colors[(Math.random() * colors.length) | 0],
-          round: Math.random() < 0.3,
-          life: 0
-        });
-      }
-      var start = performance.now();
-      function frame(now) {
-        var t = now - start;
-        ctx.clearRect(0, 0, innerWidth, innerHeight);
-        parts.forEach(function (p) {
-          p.vy += 0.32;
-          p.vx *= 0.985;
-          p.x += p.vx;
-          p.y += p.vy;
-          p.rot += p.vr;
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, 1 - t / 2200);
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
-          ctx.fillStyle = p.color;
-          if (p.round) {
-            ctx.beginPath();
-            ctx.arc(0, 0, p.size / 2.4, 0, Math.PI * 2);
-            ctx.fill();
-          } else {
-            ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
-          }
-          ctx.restore();
-        });
-        if (t < 2200) requestAnimationFrame(frame);
-        else ctx.clearRect(0, 0, innerWidth, innerHeight);
-      }
-      requestAnimationFrame(frame);
-    }
-
-    btn.addEventListener('click', function () {
-      if (busy) return;
-      busy = true;
-
-      copyText(MESSAGE).then(function (copied) {
-        btn.classList.add('is-claimed');
-        ctaText.textContent = 'Unlocked, opening Instagram';
-        if (navigator.vibrate) navigator.vibrate([18, 40, 28]);
-        confetti(btn);
-
-        showToast(copied
-          ? 'Copied, now paste it in the chat and send'
-          : 'Say hi and mention your freshers card');
-
-        note.innerHTML = 'Instagram didn\u2019t open? <a href="' + IG_URL + '" target="_blank" rel="noopener">Tap here</a>';
-
-        if (typeof gtag === 'function') {
-          gtag('event', 'claim_discount', { method: 'instagram', copied: copied, transport_type: 'beacon' });
-        }
-
-        setTimeout(function () { window.location.href = IG_URL; }, 1500);
-      });
-    });
-
-    /* reset if they come back to the page with the back button */
-    window.addEventListener('pageshow', function (e) {
-      if (e.persisted) {
-        busy = false;
-        btn.classList.remove('is-claimed');
-        ctaText.textContent = 'Claim it on Instagram';
-      }
-    });
-  })();
-  </script>
-
   <!-- Cloudflare Web Analytics -->
   <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9123b24484e5424ca1fe55c1c87f3a6b"}'></script>
   <!-- End Cloudflare Web Analytics -->

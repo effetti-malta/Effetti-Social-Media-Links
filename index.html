@@ -596,33 +596,6 @@
       <div class="divider"></div>
     </div>
 
-    <div class="claim-group">
-      <button class="claim-card" id="claimBtn" type="button" aria-describedby="claimNote">
-        <span class="claim-blob pink" aria-hidden="true"></span>
-        <span class="claim-blob blue" aria-hidden="true"></span>
-
-        <span class="claim-hook">got our freshers discount card?</span>
-        <span class="claim-figure">
-          <span class="claim-pct">20%</span>
-          <span class="claim-off">off</span>
-        </span>
-        <span class="claim-line">your next setup</span>
-
-        <span class="claim-cta">
-          <svg class="cta-ig" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect x="2.5" y="2.5" width="19" height="19" rx="5" stroke="currentColor" stroke-width="2"/>
-            <circle cx="12" cy="12" r="4.3" stroke="currentColor" stroke-width="2"/>
-            <circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/>
-          </svg>
-          <svg class="cta-check" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M5 12.5l4.5 4.5L19 7.5" stroke="#E8747A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span class="cta-text">Claim it on Instagram</span>
-        </span>
-      </button>
-      <p class="claim-note" id="claimNote">One tap copies your message, then just paste and send</p>
-    </div>
-
     <div class="cards-group web-group">
       <p class="section-label">Website</p>
 
@@ -714,8 +687,8 @@
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#4a9be8" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
         </div>
         <div class="card-body">
-          <p class="card-title">Follow our company page</p>
-          <p class="card-desc">Corporate events and updates</p>
+          <p class="card-title">Visit our page</p>
+          <p class="card-desc">Browse our page and follow us</p>
         </div>
         <span class="card-arrow">›</span>
       </a>
@@ -724,148 +697,6 @@
     <p class="footer">Reliable, effective, and engineered AV solutions.</p>
 
   </div>
-  <div class="toast" id="toast" role="status" aria-live="polite">
-    <span class="toast-dot" aria-hidden="true">✓</span>
-    <span id="toastText">Message copied</span>
-  </div>
-  <canvas id="confetti" aria-hidden="true"></canvas>
-
-  <script>
-  (function () {
-    var IG_URL = 'https://ig.me/m/effetti.mt';
-    var MESSAGE = "Hi Effetti! 🎉 I got your freshers card and I'd like to claim my 20% off my next setup. (FRESHERS20)";
-
-    var btn = document.getElementById('claimBtn');
-    var ctaText = btn.querySelector('.cta-text');
-    var note = document.getElementById('claimNote');
-    var toast = document.getElementById('toast');
-    var toastText = document.getElementById('toastText');
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var busy = false;
-
-    function copyText(text) {
-      if (navigator.clipboard && window.isSecureContext) {
-        return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
-      }
-      return Promise.resolve(legacyCopy(text));
-    }
-
-    function legacyCopy(text) {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      var ok = false;
-      try { ok = document.execCommand('copy'); } catch (e) {}
-      ta.remove();
-      return ok;
-    }
-
-    function showToast(msg) {
-      toastText.textContent = msg;
-      toast.classList.add('show');
-      setTimeout(function () { toast.classList.remove('show'); }, 3200);
-    }
-
-    /* confetti in the brand colours */
-    function confetti(originEl) {
-      if (reduceMotion) return;
-      var canvas = document.getElementById('confetti');
-      var ctx = canvas.getContext('2d');
-      var dpr = window.devicePixelRatio || 1;
-      canvas.width = innerWidth * dpr;
-      canvas.height = innerHeight * dpr;
-      ctx.scale(dpr, dpr);
-
-      var r = originEl.getBoundingClientRect();
-      var ox = r.left + r.width / 2;
-      var oy = r.top + r.height * 0.75;
-      var colors = ['#E8747A', '#F2A0A4', '#7BB3D8', '#A8D4F0', '#C9A96E', '#FFFFFF'];
-      var parts = [];
-      for (var i = 0; i < 140; i++) {
-        var angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.1;
-        var speed = 7 + Math.random() * 9;
-        parts.push({
-          x: ox + (Math.random() - 0.5) * r.width * 0.5,
-          y: oy,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          size: 5 + Math.random() * 6,
-          rot: Math.random() * Math.PI,
-          vr: (Math.random() - 0.5) * 0.35,
-          color: colors[(Math.random() * colors.length) | 0],
-          round: Math.random() < 0.3,
-          life: 0
-        });
-      }
-      var start = performance.now();
-      function frame(now) {
-        var t = now - start;
-        ctx.clearRect(0, 0, innerWidth, innerHeight);
-        parts.forEach(function (p) {
-          p.vy += 0.32;
-          p.vx *= 0.985;
-          p.x += p.vx;
-          p.y += p.vy;
-          p.rot += p.vr;
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, 1 - t / 2200);
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
-          ctx.fillStyle = p.color;
-          if (p.round) {
-            ctx.beginPath();
-            ctx.arc(0, 0, p.size / 2.4, 0, Math.PI * 2);
-            ctx.fill();
-          } else {
-            ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
-          }
-          ctx.restore();
-        });
-        if (t < 2200) requestAnimationFrame(frame);
-        else ctx.clearRect(0, 0, innerWidth, innerHeight);
-      }
-      requestAnimationFrame(frame);
-    }
-
-    btn.addEventListener('click', function () {
-      if (busy) return;
-      busy = true;
-
-      copyText(MESSAGE).then(function (copied) {
-        btn.classList.add('is-claimed');
-        ctaText.textContent = 'Unlocked, opening Instagram';
-        if (navigator.vibrate) navigator.vibrate([18, 40, 28]);
-        confetti(btn);
-
-        showToast(copied
-          ? 'Copied, now paste it in the chat and send'
-          : 'Say hi and mention your freshers card');
-
-        note.innerHTML = 'Instagram didn\u2019t open? <a href="' + IG_URL + '" target="_blank" rel="noopener">Tap here</a>';
-
-        if (typeof gtag === 'function') {
-          gtag('event', 'claim_discount', { method: 'instagram', copied: copied, transport_type: 'beacon' });
-        }
-
-        setTimeout(function () { window.location.href = IG_URL; }, 1500);
-      });
-    });
-
-    /* reset if they come back to the page with the back button */
-    window.addEventListener('pageshow', function (e) {
-      if (e.persisted) {
-        busy = false;
-        btn.classList.remove('is-claimed');
-        ctaText.textContent = 'Claim it on Instagram';
-      }
-    });
-  })();
-  </script>
-
   <!-- Cloudflare Web Analytics -->
   <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9123b24484e5424ca1fe55c1c87f3a6b"}'></script>
   <!-- End Cloudflare Web Analytics -->
